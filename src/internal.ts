@@ -90,7 +90,9 @@ export function installFoundry(): void {
     stdio: "inherit",
   });
   rmSync(tarballPath);
-  process.env.PATH = `${foundryBin}:${process.env.PATH}`;
+  process.env.PATH = process.env.PATH
+    ? `${foundryBin}:${process.env.PATH}`
+    : foundryBin;
   console.info(`Foundry ${FOUNDRY_VERSION} installed successfully`);
 }
 
