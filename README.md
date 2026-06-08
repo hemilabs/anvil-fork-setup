@@ -98,12 +98,14 @@ describe("public actions e2e", function () {
 
 #### Example: writing to the fork
 
-Use `inject("anvilUrl")` as the transport URL and Anvil's default test mnemonic for accounts:
+Use `inject("anvilUrl")` as the transport URL and Anvil's default test account
+from `@hemilabs/anvil-fork-setup/utils`:
 
 ```ts
 // test/e2e/wallet.test.ts
+import { TEST_PRIVATE_KEY } from "@hemilabs/anvil-fork-setup/utils";
 import { createTestClient, erc20Abi, http } from "viem";
-import { mnemonicToAccount } from "viem/accounts";
+import { mnemonicToAccount, privateKeyToAccount } from "viem/accounts";
 import {
   readContract,
   waitForTransactionReceipt,
@@ -116,7 +118,7 @@ const tokenAddress = "0x99e3dE3817F6081B2568208337ef83295b7f591D";
 const anvilMnemonic =
   "test test test test test test test test test test test junk";
 
-const account = mnemonicToAccount(anvilMnemonic, { addressIndex: 0 });
+const account = privateKeyToAccount(TEST_PRIVATE_KEY);
 const spender = mnemonicToAccount(anvilMnemonic, { addressIndex: 1 });
 
 describe("wallet actions e2e", function () {
@@ -258,6 +260,22 @@ const { url, pid, stop } = await startAnvilFork({
 ### `anvilFork(options)` (from `/vitest`)
 
 Vitest `globalSetup` factory. Wraps `startAnvilFork`, provides `anvilUrl` via Vitest's `provide`, and returns a teardown function.
+
+### `TEST_ADDRESS` / `TEST_PRIVATE_KEY` (from `/utils`)
+
+Anvil's deterministic test account #0 (derived from the default mnemonic `"test test test test test test test test test test test junk"`), as plain constants — no viem dependency required.
+
+```ts
+import {
+  TEST_ADDRESS,
+  TEST_PRIVATE_KEY,
+} from "@hemilabs/anvil-fork-setup/utils";
+```
+
+| Export             | Value                                                                |
+| ------------------ | -------------------------------------------------------------------- |
+| `TEST_ADDRESS`     | `0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266`                         |
+| `TEST_PRIVATE_KEY` | `0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80` |
 
 ### Options
 

@@ -78,6 +78,10 @@
     "./vitest": {
       "types": "./_types/vitest.d.ts",
       "import": "./_esm/vitest.js"
+    },
+    "./utils": {
+      "types": "./_types/utils.d.ts",
+      "import": "./_esm/utils.js"
     }
   },
   "module": "./_esm/index.js",
