@@ -1,4 +1,4 @@
-import { anvilFork } from "../../src/index.js";
+import { anvilFork } from "../../src/vitest.js";
 
 export default anvilFork({
   chainId: 31337,

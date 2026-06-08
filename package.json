@@ -1,13 +1,14 @@
 {
   "name": "@hemilabs/anvil-fork-setup",
-  "version": "1.0.1",
-  "description": "Vitest globalSetup factory for testing with Anvil forks",
+  "version": "2.0.0",
+  "description": "Start an Anvil fork for E2E tests in any runner",
   "keywords": [
     "anvil",
     "e2e",
     "fork",
     "foundry",
     "hemilabs",
+    "playwright",
     "testing",
     "viem",
     "vitest"
@@ -59,6 +60,11 @@
   "peerDependencies": {
     "vitest": ">=4"
   },
+  "peerDependenciesMeta": {
+    "vitest": {
+      "optional": true
+    }
+  },
   "engines": {
     "node": ">=20"
   },
@@ -68,6 +74,10 @@
     ".": {
       "types": "./_types/index.d.ts",
       "import": "./_esm/index.js"
+    },
+    "./vitest": {
+      "types": "./_types/vitest.d.ts",
+      "import": "./_esm/vitest.js"
     }
   },
   "module": "./_esm/index.js",

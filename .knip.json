@@ -1,4 +1,4 @@
 {
   "ignoreDependencies": ["eslint-config-prettier"],
-  "entry": ["src/index.ts"]
+  "entry": ["src/index.ts", "src/vitest.ts"]
 }
