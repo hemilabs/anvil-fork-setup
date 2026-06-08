@@ -95,7 +95,11 @@ export async function startAnvilFork(
   const url = `http://127.0.0.1:${port}`;
   const stop = () =>
     new Promise<void>(function (resolve) {
-      if (child.exitCode !== null || child.signalCode !== null) {
+      if (
+        child.pid === undefined ||
+        child.exitCode !== null ||
+        child.signalCode !== null
+      ) {
         resolve();
         return;
       }
