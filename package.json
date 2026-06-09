@@ -55,7 +55,7 @@
     "lint-staged": "^17.0.7",
     "prettier": "^3.8.3",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.2"
+    "vitest": "^4.1.8"
   },
   "peerDependencies": {
     "vitest": ">=4"
