@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-    "noEmit": true
+    "noEmit": true,
+    "rootDir": "src"
   },
   "exclude": ["node_modules"],
   "extends": "@tsconfig/node24/tsconfig.json",
